@@ -1,14 +1,23 @@
 import pytest
-from unittest.mock import Mock, patch
 from praktikum.database import Database
 
-class TestDatabase:
-    @patch('praktikum.bun.Bun')
-    def test_available_buns(self,mock_bun_class):
-        mock_bun = Mock()
-        bun_data = [('white bun', 200)]
-        mock_bun.return_value = bun_data
-        mock_bun_class.return_value = mock_bun
-        data = Database()
 
-        assert data.available_buns() == bun_data
+class TestDatabase:
+    @pytest.mark.parametrize('bun_name', ['black bun', 'white bun', 'red bun'])
+    def test_available_buns(self, bun_name):
+        data = Database()
+        
+        buns = data.available_buns()
+        bun_names = list(map(lambda bun: bun.name, buns))
+        
+        assert bun_name in bun_names
+        
+
+    @pytest.mark.parametrize('ingredient_name', ['cutlet', 'dinosaur', 'sausage'])
+    def test_available_ingredients(self, ingredient_name):
+        data = Database()
+        
+        ingredients = data.available_ingredients()
+        ingredient_names = list(map(lambda ingredient: ingredient.name, ingredients))
+
+        assert ingredient_name in ingredient_names

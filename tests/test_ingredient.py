@@ -1,15 +1,20 @@
-import pytest
 from praktikum.ingredient import Ingredient
+from data import IngredientsData
 
 class TestIngredient:
     def test_get_price(self):
-        ingredient = Ingredient('SAUCE','hot sauce', 5.5)
-        assert ingredient.get_price() == 5.5
+        ingredient = Ingredient(IngredientsData.Ingredient_type, IngredientsData.Sauce_name, IngredientsData.Sauce_price)
+        
+        assert ingredient.get_price() == IngredientsData.Sauce_price
+
 
     def test_get_name(self):
-        ingredient = Ingredient('SAUCE','hot sauce', 5.5)
-        assert ingredient.get_name() == 'hot sauce'
+        ingredient = Ingredient(IngredientsData.Ingredient_type, IngredientsData.Sauce_name, IngredientsData.Sauce_price)
+        
+        assert ingredient.get_name() == IngredientsData.Sauce_name
+
 
     def test_get_type(self):
-        ingredient = Ingredient('SAUCE','hot sauce', 5.5)
-        assert ingredient.get_type() == 'SAUCE'
+        ingredient = Ingredient(IngredientsData.Ingredient_type, IngredientsData.Sauce_name, IngredientsData.Sauce_price)
+       
+        assert ingredient.get_type() == IngredientsData.Ingredient_type
