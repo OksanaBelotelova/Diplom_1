@@ -9,6 +9,7 @@ class BunsData:
 
 
 class IngredientsData:
+    
     Ingredient_type = INGREDIENT_TYPE_SAUCE
     Sauce_name = 'hot sauce'
     Sauce_price = 50.5
